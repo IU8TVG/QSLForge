@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QSLforge v1.1b · QSL Card Generator</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@900&family=Exo+2:wght@300;400;600;700&display=swap');
 
 /* ===== DARK THEME (default) ===== */
 :root {
@@ -15,7 +15,7 @@
   --border:   #1e3a5f;
   --accent:   #00d4ff;
   --accent2:  #ff6b35;
-  --accent3:  #39ff14;
+  --accent3:  #3fbf6f;
   --text:     #c8d8e8;
   --text-dim: #4a6080;
   --glow:     0 0 20px rgba(0,212,255,0.3);
@@ -48,14 +48,6 @@ body {
   transition: background 0.25s, color 0.25s;
 }
 
-[data-theme="dark"] body::before {
-  content: '';
-  position: fixed; inset: 0;
-  background:
-    radial-gradient(ellipse at 20% 50%, rgba(0,212,255,0.04) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 20%, rgba(255,107,53,0.04) 0%, transparent 60%);
-  pointer-events: none; z-index: 0;
-}
 
 /* ===== HEADER ===== */
 header {
@@ -67,13 +59,9 @@ header {
   box-shadow: var(--shadow);
   transition: background 0.25s;
 }
-header::after {
-  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
-}
 .logo {
   font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 900;
-  color: var(--accent); text-shadow: var(--glow); letter-spacing: 3px;
+  color: var(--accent); letter-spacing: 3px;
 }
 .logo span { color: var(--accent2); }
 .subtitle { font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--text-dim); letter-spacing: 2px; }
@@ -86,7 +74,7 @@ header::after {
   color: var(--text); font-family: 'Exo 2', sans-serif; transition: all 0.2s;
 }
 .theme-btn:hover { border-color: var(--accent); }
-.theme-label { font-size: 10px; font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
+.theme-label { font-size: 10px; font-family: 'Exo 2', sans-serif; letter-spacing: 1px; }
 
 .save-indicator {
   font-family: 'Share Tech Mono', monospace; font-size: 10px;
@@ -102,7 +90,7 @@ header::after {
 }
 .tab {
   padding: 13px 22px; cursor: pointer;
-  font-family: 'Orbitron', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  font-family: 'Exo 2', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px;
   color: var(--text-dim); border-bottom: 2px solid transparent;
   transition: all 0.2s; display: flex; align-items: center; gap: 7px;
 }
@@ -136,7 +124,6 @@ header::after {
   .panel-grid > div:first-child { overflow-y: visible !important; max-height: none !important; padding-right: 0 !important; }
   #canvas-container { min-height: 220px; }
   .upload-zone { padding: 18px 12px; }
-  .upload-zone .icon { font-size: 24px; margin-bottom: 6px; }
   .upload-zone p { font-size: 11px; }
   .toolbar { gap: 6px; }
   .toolbar > span { display: none; }
@@ -167,13 +154,8 @@ header::after {
   border-radius: 8px; padding: 16px; position: relative;
   box-shadow: var(--shadow); transition: background 0.25s, border-color 0.25s;
 }
-.card::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--accent2));
-  border-radius: 8px 8px 0 0; z-index: 1;
-}
 .card-title {
-  font-family: 'Orbitron', sans-serif; font-size: 10px; font-weight: 700;
+  font-family: 'Exo 2', sans-serif; font-size: 10px; font-weight: 700;
   letter-spacing: 2px; color: var(--accent); margin-bottom: 13px;
   display: flex; align-items: center; gap: 6px;
 }
@@ -208,18 +190,17 @@ header::after {
 .upload-zone:hover, .upload-zone.drag-over {
   border-color: var(--accent); background: rgba(128,200,255,0.05);
 }
-.upload-zone .icon { font-size: 30px; margin-bottom: 8px; opacity: 0.6; display: block; }
 .upload-zone p { font-size: 12px; color: var(--text-dim); line-height: 1.6; }
 .upload-zone strong { color: var(--text); }
 
 /* ===== BUTTONS ===== */
 .btn {
   display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px;
-  border-radius: 4px; font-family: 'Orbitron', sans-serif; font-size: 10px;
+  border-radius: 4px; font-family: 'Exo 2', sans-serif; font-size: 10px;
   font-weight: 700; letter-spacing: 1px; cursor: pointer; transition: all 0.2s; border: none;
 }
 .btn-primary  { background: var(--accent); color: var(--bg); }
-.btn-primary:hover  { filter: brightness(1.12); box-shadow: var(--glow); }
+.btn-primary:hover  { filter: brightness(1.12); }
 .btn-secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
 .btn-secondary:hover { background: rgba(128,200,255,0.08); }
 .btn-accent2  { background: var(--accent2); color: #fff; }
@@ -273,7 +254,7 @@ header::after {
 /* ===== SETTINGS ===== */
 .srow { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 9px; }
 .ig { display: flex; flex-direction: column; gap: 3px; }
-.ig label { font-size: 9px; letter-spacing: 1px; color: var(--text-dim); font-family: 'Orbitron', sans-serif; }
+.ig label { font-size: 9px; letter-spacing: 1px; color: var(--text-dim); font-family: 'Exo 2', sans-serif; }
 .ig input, .ig select {
   background: var(--surface2); border: 1px solid var(--border);
   border-radius: 4px; color: var(--text); padding: 6px 8px;
@@ -294,7 +275,7 @@ table { width: 100%; border-collapse: collapse; font-family: 'Share Tech Mono', 
 thead { position: sticky; top: 0; background: var(--surface2); z-index: 2; }
 th {
   padding: 9px 12px; text-align: left;
-  font-family: 'Orbitron', sans-serif; font-size: 9px; letter-spacing: 2px;
+  font-family: 'Exo 2', sans-serif; font-size: 9px; letter-spacing: 2px;
   color: var(--accent); border-bottom: 1px solid var(--border);
 }
 td { padding: 7px 12px; border-bottom: 1px solid var(--border); }
@@ -313,13 +294,13 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
 .badge {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 3px 10px; border-radius: 20px; font-size: 10px;
-  letter-spacing: 1px; font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px; font-family: 'Exo 2', sans-serif;
 }
 .badge-ok   { background: rgba(57,255,20,0.1); color: var(--accent3); border: 1px solid rgba(57,255,20,0.2); }
 .badge-warn { background: rgba(255,107,53,0.1); color: var(--accent2); border: 1px solid rgba(255,107,53,0.2); }
 [data-theme="light"] .badge-ok { background: rgba(34,136,0,0.1); }
 .pbar { background: var(--surface2); border-radius: 4px; height: 4px; overflow: hidden; margin-top: 7px; }
-.pfill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.3s; }
+.pfill { height: 100%; background: var(--accent); transition: width 0.3s; }
 .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 13px; }
 .div-v { width: 1px; height: 22px; background: var(--border); }
 .info-text { font-size: 12px; color: var(--text-dim); line-height: 1.6; margin-bottom: 11px; }
@@ -349,10 +330,6 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
   position: relative; overflow: hidden;
 }
 .modal-backdrop.open .modal { transform: translateY(0); }
-.modal::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--accent2));
-}
 .modal-header {
   display: flex; align-items: center; justify-content: space-between;
   padding: 18px 22px 14px; border-bottom: 1px solid var(--border);
@@ -375,7 +352,7 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
   font-size: 13px; line-height: 1.75; color: var(--text);
 }
 .modal-body h2 {
-  font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 700;
+  font-family: 'Exo 2', sans-serif; font-size: 11px; font-weight: 700;
   letter-spacing: 2px; color: var(--accent); margin: 22px 0 10px;
   padding-bottom: 6px; border-bottom: 1px solid var(--border);
 }
@@ -425,10 +402,9 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
   transition: border-color 0.2s;
 }
 .lang-wrap:hover { border-color: var(--accent); }
-.lang-globe { font-size: 14px; line-height: 1; }
 .lang-select {
   background: transparent; border: none; outline: none;
-  color: var(--text); font-family: 'Orbitron', sans-serif;
+  color: var(--text); font-family: 'Exo 2', sans-serif;
   font-size: 10px; font-weight: 700; letter-spacing: 1px;
   cursor: pointer; padding: 0;
   /* dropdown arrow color per theme */
@@ -446,7 +422,6 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
   font-family: sans-serif; font-size: 13px;
 }
 @media (max-width: 768px) {
-  .lang-globe { display: none; }
   .lang-wrap { padding: 5px 8px; }
 }
 </style>
@@ -459,17 +434,14 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
     <div class="subtitle">AMATEUR RADIO · QSL CARD GENERATOR · v1.1b</div>
   </div>
   <div class="header-right">
-    <span class="save-indicator" id="save-ind">✓ SALVATO</span>
+    <span class="save-indicator" id="save-ind" data-i18n="saved">✓ SALVATO</span>
     <button class="theme-btn" onclick="openHelp()">
-      <span>📖</span>
-      <span class="theme-label">GUIDA</span>
+      <span class="theme-label" data-i18n="help.btn">GUIDA</span>
     </button>
     <div class="lang-wrap">
-      <span class="lang-globe">🌍</span>
       <select id="lang-select" class="lang-select" onchange="switchLang(this.value)" title="Cambia lingua / Change language"></select>
     </div>
     <button class="theme-btn" onclick="toggleTheme()">
-      <span id="theme-icon">☀️</span>
       <span class="theme-label" id="theme-lbl">GIORNO</span>
     </button>
   </div>
@@ -479,34 +451,23 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
 <div class="modal-backdrop" id="help-backdrop" onclick="closeHelpOutside(event)">
   <div class="modal" id="help-modal">
     <div class="modal-header">
-      <div class="modal-title">QSL<span>forge</span> · GUIDA</div>
+      <div class="modal-title" data-i18n-html="help.title">QSL<span>forge</span> · GUIDA</div>
       <div class="modal-close" onclick="closeHelp()">×</div>
     </div>
     <div class="modal-body">
 
-      <h2>📡 COS'È QSLFORGE</h2>
-      <p>
-        <strong>QSLforge</strong> è un generatore gratuito di QSL card per radioamatori.
-        Importa il tuo log in formato ADIF, posiziona i campi sull'immagine QSL e genera
-        le card pronte da stampare o inviare digitalmente.
-      </p>
-      <div class="note">
-        🔒 <strong>Privacy garantita:</strong> tutto viene elaborato localmente nel tuo browser.
-        Nessun dato viene inviato a server esterni. Il log e le immagini non lasciano mai il tuo dispositivo.
-      </div>
+      <h2 data-i18n="help.h_what">COS'È QSLFORGE</h2>
+      <p data-i18n-html="help.p_what"></p>
+      <div class="note" data-i18n-html="help.note"></div>
 
-      <h2>🔧 COME SI USA</h2>
+      <h2 data-i18n="help.h_how">COME SI USA</h2>
       <ul>
-        <li><strong>Step 1 — Setup QSL:</strong> carica l'immagine della tua QSL card (JPG, PNG, WebP).
-            Clicca i campi dall'elenco per aggiungerli, trascinali nella posizione desiderata.
-            Per ogni campo puoi impostare font, dimensione, colore, grassetto, ombra e allineamento.</li>
-        <li><strong>Step 2 — Importa log:</strong> carica il file <code>.adi</code> o <code>.adif</code>.
-            Seleziona i QSO per cui vuoi generare le card usando le checkbox.</li>
-        <li><strong>Step 3 — Genera:</strong> clicca "Genera tutte" per creare le QSL.
-            Scarica le immagini singolarmente o tutte in un archivio ZIP.</li>
+        <li data-i18n-html="help.li1"></li>
+        <li data-i18n-html="help.li2"></li>
+        <li data-i18n-html="help.li3"></li>
       </ul>
 
-      <h2>📋 CAMPI ADIF SUPPORTATI</h2>
+      <h2 data-i18n="help.h_fields">CAMPI ADIF SUPPORTATI</h2>
       <div class="field-grid">
         <span class="field-chip">CALL</span>
         <span class="field-chip">QSO_DATE</span>
@@ -532,37 +493,23 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
         <span class="field-chip">SOTA_REF</span>
         <span class="field-chip">WWFF_REF</span>
       </div>
-      <p>La data viene formattata come <code>DD/MM/YYYY</code>, l'ora come <code>HH:MM</code>.</p>
+      <p data-i18n-html="help.p_dates"></p>
 
-      <h2>💾 SALVATAGGIO CONFIGURAZIONE</h2>
-      <p>
-        Posizioni e impostazioni di ogni campo vengono salvate automaticamente nel browser
-        (<code>localStorage</code>) e ripristinate alla prossima apertura.
-        Puoi anche esportare la configurazione in un file <code>.json</code> e reimportarla
-        su un altro dispositivo o browser tramite i pulsanti nella scheda Setup.
-      </p>
+      <h2 data-i18n="help.h_save">SALVATAGGIO CONFIGURAZIONE</h2>
+      <p data-i18n-html="help.p_save"></p>
 
-      <h2>🌍 LINGUE</h2>
-      <p>
-        QSLforge supporta la localizzazione tramite file JSON nella cartella <code>locales/</code>.
-        Sono inclusi italiano (<code>it.json</code>) e inglese (<code>en.json</code>).
-        Per aggiungere una lingua crea <code>locales/xx.json</code> con le stesse chiavi tradotte,
-        poi imposta <code>localStorage.setItem('qslforge_lang','xx')</code> nella console del browser.
-      </p>
+      <h2 data-i18n="help.h_lang">LINGUE</h2>
+      <p data-i18n-html="help.p_lang"></p>
 
-      <h2>⚖️ LICENZA</h2>
-      <p>
-        QSLforge è software libero rilasciato sotto licenza <strong>MIT</strong>.<br>
-        © 2026 <strong>IU8TVG</strong> — libero di usare, modificare e redistribuire
-        con obbligo di mantenere il copyright originale.
-      </p>
+      <h2 data-i18n="help.h_license">LICENZA</h2>
+      <p data-i18n-html="help.p_license"></p>
 
     </div>
     <div class="modal-footer">
       <span class="copy">© 2026 IU8TVG · MIT License · v1.1b</span>
       <div style="display:flex;gap:8px;">
-        <a href="./README.md" target="_blank" class="btn btn-secondary" style="text-decoration:none;">📄 README</a>
-        <button class="btn btn-primary" onclick="closeHelp()">CHIUDI</button>
+        <a href="https://github.com/IU8TVG/QSLForge#readme" target="_blank" rel="noopener" class="btn btn-secondary" style="text-decoration:none;">README</a>
+        <button class="btn btn-primary" onclick="closeHelp()" data-i18n="help.close">CHIUDI</button>
       </div>
     </div>
   </div>
@@ -576,13 +523,12 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
     </div>
     <div class="modal-body">
       <div style="text-align:center;margin-bottom:18px;">
-        <div style="font-size:48px;margin-bottom:8px;">📡</div>
-        <div style="font-family:'Orbitron',sans-serif;font-size:13px;color:var(--text);" id="wlc-title" data-i18n="welcome.title">Benvenuto in QSLforge</div>
+        <div style="font-family:'Exo 2',sans-serif;font-size:13px;color:var(--text);" id="wlc-title" data-i18n="welcome.title">Benvenuto in QSLforge</div>
         <div style="font-size:12px;color:var(--text-dim);margin-top:6px;" id="wlc-sub" data-i18n="welcome.sub">Generatore di QSL card per radioamatori · IU8TVG</div>
       </div>
 
       <div class="note" style="margin-bottom:14px;">
-        <div style="font-size:11px;font-family:'Orbitron',sans-serif;letter-spacing:1px;color:var(--accent);margin-bottom:6px;" id="wlc-disclaimer-title" data-i18n="welcome.disclaimer.title">⚠ DISCLAIMER</div>
+        <div style="font-size:11px;font-family:'Exo 2',sans-serif;letter-spacing:1px;color:var(--accent);margin-bottom:6px;" id="wlc-disclaimer-title" data-i18n="welcome.disclaimer.title">DISCLAIMER</div>
         <p style="margin:0;font-size:12px;line-height:1.7;" id="wlc-disclaimer-text" data-i18n-html="welcome.disclaimer.text">
           Questo software è fornito <strong>così com'è</strong> (<em>as-is</em>), senza garanzie di alcun tipo,
           esplicite o implicite. L'autore non si assume responsabilità per eventuali errori,
@@ -591,7 +537,7 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
       </div>
 
       <div style="background:rgba(255,107,53,0.07);border:1px solid rgba(255,107,53,0.2);border-radius:6px;padding:10px 14px;">
-        <div style="font-size:11px;font-family:'Orbitron',sans-serif;letter-spacing:1px;color:var(--accent2);margin-bottom:6px;" id="wlc-ai-title" data-i18n="welcome.ai.title">🤖 SVILUPPATO CON AI GENERATIVA</div>
+        <div style="font-size:11px;font-family:'Exo 2',sans-serif;letter-spacing:1px;color:var(--accent2);margin-bottom:6px;" id="wlc-ai-title" data-i18n="welcome.ai.title">SVILUPPATO CON AI GENERATIVA</div>
         <p style="margin:0;font-size:12px;line-height:1.7;color:var(--text-dim);" id="wlc-ai-text" data-i18n-html="welcome.ai.text">
           Questo programma è stato realizzato con il supporto di un'intelligenza artificiale generativa (<strong>Claude</strong> di Anthropic).
           Il codice è stato verificato e adattato dall'autore, ma potrebbe contenere imperfezioni.
@@ -609,9 +555,9 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
 </div>
 
 <div class="tabs">
-  <div class="tab active" onclick="go(0)" id="tab0"><span class="sn">1</span> SETUP QSL</div>
-  <div class="tab"        onclick="go(1)" id="tab1"><span class="sn">2</span> IMPORTA LOG</div>
-  <div class="tab"        onclick="go(2)" id="tab2"><span class="sn">3</span> GENERA QSL</div>
+  <div class="tab active" onclick="go(0)" id="tab0"><span class="sn">1</span> <span data-i18n="tab.setup">SETUP QSL</span></div>
+  <div class="tab"        onclick="go(1)" id="tab1"><span class="sn">2</span> <span data-i18n="tab.import">IMPORTA LOG</span></div>
+  <div class="tab"        onclick="go(2)" id="tab2"><span class="sn">3</span> <span data-i18n="tab.generate">GENERA QSL</span></div>
 </div>
 
 <!-- ==================== PANEL 1 ==================== -->
@@ -623,13 +569,12 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
 
       <div class="card">
         <div class="card-title collapsible" id="ct-img" onclick="toggleCard('img')">
-          <span>📷 IMMAGINE QSL</span>
+          <span data-i18n="card.img">IMMAGINE QSL</span>
           <span class="caret">▼</span>
         </div>
         <div class="card-body" id="cb-img">
           <div class="upload-zone" id="img-drop" onclick="document.getElementById('img-file').click()">
-            <span class="icon">🖼️</span>
-            <p><strong>Carica immagine QSL</strong><br>JPG · PNG · WebP<br>Trascina o clicca</p>
+            <p data-i18n-html="upload.img"><strong>Carica immagine QSL</strong><br>JPG · PNG · WebP<br>Trascina o clicca</p>
           </div>
           <input type="file" id="img-file" accept="image/*" class="hidden">
           <div id="img-status" style="margin-top:8px;"></div>
@@ -638,22 +583,22 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
 
       <div class="card">
         <div class="card-title collapsible" id="ct-fields" onclick="toggleCard('fields')">
-          <span>📋 CAMPI DISPONIBILI</span>
+          <span data-i18n="card.fields">CAMPI DISPONIBILI</span>
           <span class="caret">▼</span>
         </div>
         <div class="card-body" id="cb-fields">
-          <p class="info-text">Clicca per aggiungere · trascina per posizionare · clicca di nuovo per editare</p>
+          <p class="info-text" data-i18n="fields.hint">Clicca per aggiungere · trascina per posizionare · clicca di nuovo per editare</p>
           <div id="fields-list"></div>
         </div>
       </div>
 
       <div class="card" id="fset-card" style="display:none;">
-        <div class="card-title">⚙️ IMPOSTAZIONI CAMPO</div>
+        <div class="card-title" data-i18n="card.fset">IMPOSTAZIONI CAMPO</div>
         <div id="fset-content"></div>
       </div>
 
       <div class="card">
-        <div class="card-title" data-i18n="global.title">🔤 STILE TESTO GLOBALE</div>
+        <div class="card-title" data-i18n="global.title">STILE TESTO GLOBALE</div>
         <p class="info-text" data-i18n="global.desc">Applica dimensione e/o colore a tutti i campi posizionati. Usati anche come default per i nuovi campi.</p>
         <div style="display:flex;flex-direction:column;gap:10px;">
           <div class="srow">
@@ -686,7 +631,7 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
           </div>
           <div style="display:flex;gap:7px;flex-wrap:wrap;">
             <button class="btn btn-primary" onclick="applyGlobalStyle('both')" style="flex:1;" data-i18n="global.apply_all">
-              ✓ APPLICA TUTTO
+              APPLICA TUTTO
             </button>
             <button class="btn btn-secondary" onclick="applyGlobalStyle('size')" style="font-size:9px;padding:6px 10px;" data-i18n="global.apply_size">
               SOLO DIM.
@@ -702,13 +647,13 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
       </div>
 
       <div class="card">
-        <div class="card-title">💾 CONFIGURAZIONE</div>
-        <p class="info-text">Posizioni e stile salvati automaticamente nel browser (localStorage).</p>
+        <div class="card-title" data-i18n="card.config">CONFIGURAZIONE</div>
+        <p class="info-text" data-i18n="config.desc">Posizioni e stile salvati automaticamente nel browser (localStorage).</p>
         <div style="display:flex;gap:7px;flex-wrap:wrap;">
-          <button class="btn btn-secondary" onclick="exportCfg()" style="font-size:9px;padding:6px 11px;">⬇ ESPORTA</button>
-          <button class="btn btn-secondary" onclick="document.getElementById('imp-cfg').click()" style="font-size:9px;padding:6px 11px;">⬆ IMPORTA</button>
-          <button class="btn btn-danger"    onclick="clearAll()"  style="font-size:9px;padding:6px 11px;">🗑 RESET CAMPI</button>
-          <button class="btn btn-danger"    onclick="resetSavedImg()" style="font-size:9px;padding:6px 11px;">🖼 RESET IMMAGINE</button>
+          <button class="btn btn-secondary" onclick="exportCfg()" style="font-size:9px;padding:6px 11px;" data-i18n="config.export">ESPORTA</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('imp-cfg').click()" style="font-size:9px;padding:6px 11px;" data-i18n="config.import">IMPORTA</button>
+          <button class="btn btn-danger"    onclick="clearAll()"  style="font-size:9px;padding:6px 11px;" data-i18n="config.reset_fields">RESET CAMPI</button>
+          <button class="btn btn-danger"    onclick="resetSavedImg()" style="font-size:9px;padding:6px 11px;" data-i18n="config.reset_img">RESET IMMAGINE</button>
         </div>
         <input type="file" id="imp-cfg" accept=".json" class="hidden">
       </div>
@@ -718,15 +663,14 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
     <!-- RIGHT: Canvas -->
     <div style="display:flex;flex-direction:column;gap:10px;">
       <div class="toolbar">
-        <span style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text-dim);">
+        <span style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text-dim);" data-i18n="toolbar.hint">
           Clicca campo → trascina → clicca per impostare font/colore/dimensione
         </span>
-        <button class="btn btn-primary" onclick="go(1)" style="margin-left:auto;">AVANTI →</button>
+        <button class="btn btn-primary" onclick="go(1)" style="margin-left:auto;" data-i18n="btn.next">AVANTI →</button>
       </div>
       <div id="canvas-container">
         <div class="canvas-ph" id="canvas-ph">
-          <div style="font-size:42px;margin-bottom:12px;">📡</div>
-          <div style="font-family:'Orbitron',sans-serif;font-size:12px;">Carica prima l'immagine QSL</div>
+          <div style="font-family:'Exo 2',sans-serif;font-size:13px;" data-i18n="canvas.placeholder">Carica prima l'immagine QSL</div>
         </div>
         <canvas id="qsl-canvas" class="hidden"></canvas>
         <div id="ov-layer" style="position:absolute;inset:0;pointer-events:none;"></div>
@@ -741,31 +685,30 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
 <div class="panel" id="panel1">
   <div style="display:flex;flex-direction:column;gap:13px;">
     <div class="card" style="max-width:560px;">
-      <div class="card-title">📁 FILE ADIF</div>
+      <div class="card-title" data-i18n="card.adif">FILE ADIF</div>
       <div class="upload-zone" id="adif-drop" onclick="document.getElementById('adif-file').click()">
-        <span class="icon">📻</span>
-        <p><strong>Carica .adi o .adif</strong><br>Log radioamatoriale formato ADIF<br>Trascina o clicca</p>
+        <p data-i18n-html="upload.adif"><strong>Carica .adi o .adif</strong><br>Log radioamatoriale formato ADIF<br>Trascina o clicca</p>
       </div>
       <input type="file" id="adif-file" accept=".adi,.adif" class="hidden">
       <div id="adif-status" style="margin-top:8px;"></div>
     </div>
     <div id="log-section" class="hidden">
       <div class="toolbar">
-        <div style="font-family:'Orbitron',sans-serif;font-size:11px;color:var(--accent);">
-          📊 <span id="qso-tot">0</span> QSO · <span id="qso-sel">0</span> SELEZIONATI
+        <div style="font-family:'Exo 2',sans-serif;font-size:11px;color:var(--accent);">
+          <span id="qso-tot">0</span> QSO · <span id="qso-sel">0</span> <span data-i18n="log.selected">SELEZIONATI</span>
         </div>
         <div class="div-v"></div>
-        <button class="btn btn-secondary" onclick="selAll(true)"  style="font-size:9px;padding:6px 11px;">✓ TUTTI</button>
-        <button class="btn btn-secondary" onclick="selAll(false)" style="font-size:9px;padding:6px 11px;">✗ NESSUNO</button>
-        <button class="btn btn-primary" onclick="go(2)" style="margin-left:auto;">AVANTI →</button>
+        <button class="btn btn-secondary" onclick="selAll(true)"  style="font-size:9px;padding:6px 11px;" data-i18n="btn.all">TUTTI</button>
+        <button class="btn btn-secondary" onclick="selAll(false)" style="font-size:9px;padding:6px 11px;" data-i18n="btn.none">NESSUNO</button>
+        <button class="btn btn-primary" onclick="go(2)" style="margin-left:auto;" data-i18n="btn.next">AVANTI →</button>
       </div>
       <div class="tbl-wrap">
         <table>
           <thead>
             <tr>
               <th><input type="checkbox" id="cb-all" onchange="selAll(this.checked)"></th>
-              <th>CALL</th><th>DATA</th><th>ORA</th><th>BANDA</th>
-              <th>MODO</th><th>RST TX</th><th>RST RX</th><th>NOME</th><th>QTH</th>
+              <th>CALL</th><th data-i18n="th.date">DATA</th><th data-i18n="th.time">ORA</th><th data-i18n="th.band">BANDA</th>
+              <th data-i18n="th.mode">MODO</th><th data-i18n="th.rst_tx">RST TX</th><th data-i18n="th.rst_rx">RST RX</th><th data-i18n="th.name">NOME</th><th>QTH</th>
             </tr>
           </thead>
           <tbody id="qso-body"></tbody>
@@ -779,12 +722,12 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
 <div class="panel" id="panel2">
   <div style="display:flex;flex-direction:column;gap:13px;">
     <div class="toolbar">
-      <div style="font-family:'Orbitron',sans-serif;font-size:12px;color:var(--accent);">
-        ⚡ <span id="gen-cnt">0</span> QSL DA GENERARE
+      <div style="font-family:'Exo 2',sans-serif;font-size:12px;color:var(--accent);">
+        <span id="gen-cnt">0</span> <span data-i18n="gen.to_generate">QSL DA GENERARE</span>
       </div>
       <div class="div-v"></div>
-      <button class="btn btn-green"   onclick="genAll()">⚡ GENERA TUTTE</button>
-      <button class="btn btn-accent2" onclick="dlAll()" id="dl-btn" disabled>⬇ SCARICA ZIP</button>
+      <button class="btn btn-green"   onclick="genAll()" data-i18n="gen.all">GENERA TUTTE</button>
+      <button class="btn btn-accent2" onclick="dlAll()" id="dl-btn" disabled data-i18n="gen.zip">SCARICA ZIP</button>
     </div>
     <div id="prog-wrap" class="hidden">
       <div id="prog-lbl" style="font-size:11px;color:var(--text-dim);margin-bottom:4px;">Generazione...</div>
@@ -812,50 +755,126 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
    ============================================================ */
 const I18N_BUILTIN = {
   it: {
-    "field.CALL":        "Nominativo",
-    "field.QSO_DATE":    "Data QSO",
-    "field.TIME_ON":     "Ora UTC",
-    "field.BAND":        "Banda",
-    "field.FREQ":        "Frequenza MHz",
-    "field.MODE":        "Modo",
-    "field.RST_SENT":    "RST Inviato",
-    "field.RST_RCVD":    "RST Ricevuto",
-    "field.NAME":        "Nome operatore",
-    "field.QTH":         "QTH",
-    "field.GRIDSQUARE":  "Locatore Maidenhead",
-    "field.DXCC":        "Entità DXCC",
-    "field.TX_PWR":      "Potenza TX",
-    "field.COMMENT":     "Commento",
-    "field.OPERATOR":    "Operatore",
-    "field.IOTA":        "IOTA Ref.",
-    "field.CQZ":         "CQ Zone",
-    "field.ITUZ":        "ITU Zone",
-    "field.STATE":       "Stato/Regione",
-    "field.CNTY":        "Contea/Provincia",
-    "field.CONT":        "Continente",
-    "field.POTA_REF":    "Parks On The Air",
-    "field.SOTA_REF":    "Summits On The Air",
-    "field.WWFF_REF":    "World Flora & Fauna",
-    "theme.day":         "GIORNO",
-    "theme.night":       "NOTTE",
-    "saved":             "✓ SALVATO",
-    "welcome.title":          "Benvenuto in QSLforge",
-    "welcome.sub":            "Generatore di QSL card per radioamatori · IU8TVG",
-    "welcome.disclaimer.title": "⚠ DISCLAIMER",
-    "welcome.disclaimer.text":  "Questo software è fornito <strong>così com'è</strong> (<em>as-is</em>), senza garanzie di alcun tipo, esplicite o implicite. L'autore non si assume responsabilità per eventuali errori, perdita di dati o danni derivanti dall'uso del programma.",
-    "welcome.ai.title":       "🤖 SVILUPPATO CON AI GENERATIVA",
-    "welcome.ai.text":        "Questo programma è stato realizzato con il supporto di un'intelligenza artificiale generativa (<strong>Claude</strong> di Anthropic). Il codice è stato verificato e adattato dall'autore, ma potrebbe contenere imperfezioni.",
-    "welcome.dontshow":       "Non mostrare più",
-    "welcome.ok":             "OK, INIZIA",
-    "global.title":           "🔤 STILE TESTO GLOBALE",
-    "global.desc":            "Applica dimensione e/o colore a tutti i campi posizionati. Usati anche come default per i nuovi campi.",
-    "global.size":            "DIMENSIONE (px)",
-    "global.color":           "COLORE",
-    "global.apply_all":       "✓ APPLICA TUTTO",
-    "global.apply_size":      "SOLO DIM.",
-    "global.apply_color":     "SOLO COLORE",
-    "global.apply_font":      "SOLO FONT",
-    "global.font":            "FONT"
+      "field.CALL": "Nominativo",
+      "field.QSO_DATE": "Data QSO",
+      "field.TIME_ON": "Ora UTC",
+      "field.BAND": "Banda",
+      "field.FREQ": "Frequenza MHz",
+      "field.MODE": "Modo",
+      "field.RST_SENT": "RST Inviato",
+      "field.RST_RCVD": "RST Ricevuto",
+      "field.NAME": "Nome operatore",
+      "field.QTH": "QTH",
+      "field.GRIDSQUARE": "Locatore Maidenhead",
+      "field.DXCC": "Entità DXCC",
+      "field.TX_PWR": "Potenza TX",
+      "field.COMMENT": "Commento",
+      "field.OPERATOR": "Operatore",
+      "field.IOTA": "IOTA Ref.",
+      "field.CQZ": "CQ Zone",
+      "field.ITUZ": "ITU Zone",
+      "field.STATE": "Stato/Regione",
+      "field.CNTY": "Contea/Provincia",
+      "field.CONT": "Continente",
+      "field.POTA_REF": "Parks On The Air",
+      "field.SOTA_REF": "Summits On The Air",
+      "field.WWFF_REF": "World Flora & Fauna",
+      "theme.day": "GIORNO",
+      "theme.night": "NOTTE",
+      "saved": "✓ SALVATO",
+      "welcome.title": "Benvenuto in QSLforge",
+      "welcome.sub": "Generatore di QSL card per radioamatori · IU8TVG",
+      "welcome.disclaimer.title": "DISCLAIMER",
+      "welcome.disclaimer.text": "Questo software è fornito <strong>così com'è</strong> (<em>as-is</em>), senza garanzie di alcun tipo, esplicite o implicite. L'autore non si assume responsabilità per eventuali errori, perdita di dati o danni derivanti dall'uso del programma.",
+      "welcome.ai.title": "SVILUPPATO CON AI GENERATIVA",
+      "welcome.ai.text": "Questo programma è stato realizzato con il supporto di un'intelligenza artificiale generativa (<strong>Claude</strong> di Anthropic). Il codice è stato verificato e adattato dall'autore, ma potrebbe contenere imperfezioni.",
+      "welcome.dontshow": "Non mostrare più",
+      "welcome.ok": "OK, INIZIA",
+      "global.title": "STILE TESTO GLOBALE",
+      "global.desc": "Applica dimensione e/o colore a tutti i campi posizionati. Usati anche come default per i nuovi campi.",
+      "global.size": "DIMENSIONE (px)",
+      "global.color": "COLORE",
+      "global.apply_all": "APPLICA TUTTO",
+      "global.apply_size": "SOLO DIM.",
+      "global.apply_color": "SOLO COLORE",
+      "global.apply_font": "SOLO FONT",
+      "global.font": "FONT",
+      "help.btn": "GUIDA",
+      "help.title": "QSL<span>forge</span> · GUIDA",
+      "help.h_what": "COS'È QSLFORGE",
+      "help.p_what": "<strong>QSLforge</strong> è un generatore gratuito di QSL card per radioamatori. Importa il tuo log in formato ADIF, posiziona i campi sull'immagine QSL e genera le card pronte da stampare o inviare digitalmente.",
+      "help.note": "<strong>Privacy garantita:</strong> tutto viene elaborato localmente nel tuo browser. Nessun dato viene inviato a server esterni. Il log e le immagini non lasciano mai il tuo dispositivo.",
+      "help.h_how": "COME SI USA",
+      "help.li1": "<strong>Step 1 — Setup QSL:</strong> carica l'immagine della tua QSL card (JPG, PNG, WebP). Clicca i campi dall'elenco per aggiungerli, trascinali nella posizione desiderata. Per ogni campo puoi impostare font, dimensione, colore, grassetto, ombra e allineamento.",
+      "help.li2": "<strong>Step 2 — Importa log:</strong> carica il file <code>.adi</code> o <code>.adif</code>. Seleziona i QSO per cui vuoi generare le card usando le checkbox.",
+      "help.li3": "<strong>Step 3 — Genera:</strong> clicca \"Genera tutte\" per creare le QSL. Scarica le immagini singolarmente o tutte in un archivio ZIP.",
+      "help.h_fields": "CAMPI ADIF SUPPORTATI",
+      "help.p_dates": "La data viene formattata come <code>DD/MM/YYYY</code>, l'ora come <code>HH:MM</code>.",
+      "help.h_save": "SALVATAGGIO CONFIGURAZIONE",
+      "help.p_save": "Posizioni e impostazioni di ogni campo vengono salvate automaticamente nel browser (<code>localStorage</code>) e ripristinate alla prossima apertura. Puoi anche esportare la configurazione in un file <code>.json</code> e reimportarla su un altro dispositivo o browser tramite i pulsanti nella scheda Setup.",
+      "help.h_lang": "LINGUE",
+      "help.p_lang": "QSLforge supporta la localizzazione tramite file JSON nella cartella <code>locales/</code>. Sono inclusi italiano (<code>it.json</code>) e inglese (<code>en.json</code>). Per aggiungere una lingua crea <code>locales/xx.json</code> con le stesse chiavi tradotte e aggiungila all'elenco <code>LANGS</code> in <code>index.html</code>.",
+      "help.h_license": "LICENZA",
+      "help.p_license": "QSLforge è software libero rilasciato sotto licenza <strong>MIT</strong>.<br>© 2026 <strong>IU8TVG</strong> — libero di usare, modificare e redistribuire con obbligo di mantenere il copyright originale.",
+      "help.close": "CHIUDI",
+      "tab.setup": "SETUP QSL",
+      "tab.import": "IMPORTA LOG",
+      "tab.generate": "GENERA QSL",
+      "card.img": "IMMAGINE QSL",
+      "upload.img": "<strong>Carica immagine QSL</strong><br>JPG · PNG · WebP<br>Trascina o clicca",
+      "card.fields": "CAMPI DISPONIBILI",
+      "fields.hint": "Clicca per aggiungere · trascina per posizionare · clicca di nuovo per editare",
+      "card.fset": "IMPOSTAZIONI CAMPO",
+      "card.config": "CONFIGURAZIONE",
+      "config.desc": "Posizioni e stile salvati automaticamente nel browser (localStorage).",
+      "config.export": "ESPORTA",
+      "config.import": "IMPORTA",
+      "config.reset_fields": "RESET CAMPI",
+      "config.reset_img": "RESET IMMAGINE",
+      "toolbar.hint": "Clicca campo → trascina → clicca per impostare font/colore/dimensione",
+      "btn.next": "AVANTI →",
+      "canvas.placeholder": "Carica prima l'immagine QSL",
+      "card.adif": "FILE ADIF",
+      "upload.adif": "<strong>Carica .adi o .adif</strong><br>Log radioamatoriale formato ADIF<br>Trascina o clicca",
+      "log.selected": "SELEZIONATI",
+      "btn.all": "TUTTI",
+      "btn.none": "NESSUNO",
+      "th.date": "DATA",
+      "th.time": "ORA",
+      "th.band": "BANDA",
+      "th.mode": "MODO",
+      "th.rst_tx": "RST TX",
+      "th.rst_rx": "RST RX",
+      "th.name": "NOME",
+      "gen.to_generate": "QSL DA GENERARE",
+      "gen.all": "GENERA TUTTE",
+      "gen.zip": "SCARICA ZIP",
+      "gen.progress": "{n}/{t} QSL generate...",
+      "gen.done": "{n} QSL pronte!",
+      "btn.download": "SCARICA",
+      "img.stored": "memorizzata",
+      "img.saved_name": "immagine salvata",
+      "alert.size": "Inserisci una dimensione valida (6–400)",
+      "alert.nofields": "Nessun campo posizionato!",
+      "alert.badfile": "File non valido!",
+      "alert.noimage": "Carica prima l'immagine QSL!",
+      "alert.addfield": "Posiziona almeno un campo nel Setup!",
+      "alert.noqso": "Seleziona almeno un QSO!",
+      "alert.generr": "Errore generazione: {msg}",
+      "confirm.resetimg": "Rimuovere l'immagine QSL salvata? Dovrai ricaricarla manualmente.",
+      "confirm.resetfields": "Rimuovere tutti i campi posizionati?",
+      "fs.size": "DIMENSIONE FONT",
+      "fs.bold": "GRASSETTO",
+      "fs.shadow": "OMBRA TESTO",
+      "fs.align": "ALLINEAMENTO",
+      "fs.yes": "Sì",
+      "fs.no": "No",
+      "fs.left": "Sinistra",
+      "fs.center": "Centro",
+      "fs.right": "Destra",
+      "fs.posx": "POSIZIONE X (%)",
+      "fs.posy": "POSIZIONE Y (%)",
+      "fields.example": "es:"
   },
   en: {
       "field.CALL": "Callsign",
@@ -887,24 +906,99 @@ const I18N_BUILTIN = {
       "saved": "✓ SAVED",
       "welcome.title": "Welcome to QSLforge",
       "welcome.sub": "Amateur Radio QSL Card Generator · IU8TVG",
-      "welcome.disclaimer.title": "⚠ DISCLAIMER",
+      "welcome.disclaimer.title": "DISCLAIMER",
       "welcome.disclaimer.text": "This software is provided <strong>as-is</strong>, without warranties of any kind, express or implied. The author assumes no responsibility for errors, data loss or damages arising from use of the program.",
-      "welcome.ai.title": "🤖 BUILT WITH GENERATIVE AI",
+      "welcome.ai.title": "BUILT WITH GENERATIVE AI",
       "welcome.ai.text": "This program was developed with the assistance of a generative AI (<strong>Claude</strong> by Anthropic). The code has been reviewed and adapted by the author, but may contain imperfections.",
       "welcome.dontshow": "Don't show again",
       "welcome.ok": "OK, GET STARTED",
-      "global.title": "🔤 GLOBAL TEXT STYLE",
+      "global.title": "GLOBAL TEXT STYLE",
       "global.desc": "Apply size and/or color to all placed fields. Also used as defaults for new fields.",
       "global.size": "SIZE (px)",
       "global.color": "COLOR",
-      "global.apply_all": "✓ APPLY ALL",
+      "global.apply_all": "APPLY ALL",
       "global.apply_size": "SIZE ONLY",
       "global.apply_color": "COLOR ONLY",
       "global.apply_font": "FONT ONLY",
-      "global.font": "FONT"
+      "global.font": "FONT",
+      "help.btn": "HELP",
+      "help.title": "QSL<span>forge</span> · HELP",
+      "help.h_what": "WHAT IS QSLFORGE",
+      "help.p_what": "<strong>QSLforge</strong> is a free QSL card generator for amateur radio operators. Import your ADIF log, place the fields on your QSL image and generate cards ready to print or send digitally.",
+      "help.note": "<strong>Your data stays with you:</strong> everything is processed locally in your browser. Nothing is sent to external servers. Your log and images never leave your device.",
+      "help.h_how": "HOW TO USE",
+      "help.li1": "<strong>Step 1 — QSL setup:</strong> load the image of your QSL card (JPG, PNG, WebP). Click the fields in the list to add them and drag them into place. For each field you can set font, size, colour, bold, shadow and alignment.",
+      "help.li2": "<strong>Step 2 — Import log:</strong> load your <code>.adi</code> or <code>.adif</code> file. Use the checkboxes to select the QSOs you want cards for.",
+      "help.li3": "<strong>Step 3 — Generate:</strong> click \"Generate all\" to create the cards. Download the images one by one, or all together in a ZIP archive.",
+      "help.h_fields": "SUPPORTED ADIF FIELDS",
+      "help.p_dates": "Dates are formatted as <code>DD/MM/YYYY</code>, times as <code>HH:MM</code>.",
+      "help.h_save": "SAVING YOUR SETTINGS",
+      "help.p_save": "The position and settings of every field are saved automatically in the browser (<code>localStorage</code>) and restored the next time you open the page. You can also export the configuration to a <code>.json</code> file and import it on another device or browser with the buttons in the Setup tab.",
+      "help.h_lang": "LANGUAGES",
+      "help.p_lang": "QSLforge is localised through JSON files in the <code>locales/</code> folder. Italian (<code>it.json</code>) and English (<code>en.json</code>) are included. To add a language, create <code>locales/xx.json</code> with the same keys translated and add it to the <code>LANGS</code> list in <code>index.html</code>.",
+      "help.h_license": "LICENSE",
+      "help.p_license": "QSLforge is free software released under the <strong>MIT</strong> license.<br>© 2026 <strong>IU8TVG</strong> — free to use, modify and redistribute as long as the original copyright notice is kept.",
+      "help.close": "CLOSE",
+      "tab.setup": "QSL SETUP",
+      "tab.import": "IMPORT LOG",
+      "tab.generate": "GENERATE QSL",
+      "card.img": "QSL IMAGE",
+      "upload.img": "<strong>Load QSL image</strong><br>JPG · PNG · WebP<br>Drag or click",
+      "card.fields": "AVAILABLE FIELDS",
+      "fields.hint": "Click to add · drag to position · click again to edit",
+      "card.fset": "FIELD SETTINGS",
+      "card.config": "CONFIGURATION",
+      "config.desc": "Positions and style are saved automatically in the browser (localStorage).",
+      "config.export": "EXPORT",
+      "config.import": "IMPORT",
+      "config.reset_fields": "RESET FIELDS",
+      "config.reset_img": "RESET IMAGE",
+      "toolbar.hint": "Click a field → drag → click again to set font/colour/size",
+      "btn.next": "NEXT →",
+      "canvas.placeholder": "Load your QSL image first",
+      "card.adif": "ADIF FILE",
+      "upload.adif": "<strong>Load .adi or .adif</strong><br>Amateur radio log in ADIF format<br>Drag or click",
+      "log.selected": "SELECTED",
+      "btn.all": "ALL",
+      "btn.none": "NONE",
+      "th.date": "DATE",
+      "th.time": "TIME",
+      "th.band": "BAND",
+      "th.mode": "MODE",
+      "th.rst_tx": "RST TX",
+      "th.rst_rx": "RST RX",
+      "th.name": "NAME",
+      "gen.to_generate": "QSL TO GENERATE",
+      "gen.all": "GENERATE ALL",
+      "gen.zip": "DOWNLOAD ZIP",
+      "gen.progress": "{n}/{t} QSL generated...",
+      "gen.done": "{n} QSL ready!",
+      "btn.download": "DOWNLOAD",
+      "img.stored": "stored",
+      "img.saved_name": "saved image",
+      "alert.size": "Enter a valid size (6–400)",
+      "alert.nofields": "No fields placed!",
+      "alert.badfile": "Invalid file!",
+      "alert.noimage": "Load your QSL image first!",
+      "alert.addfield": "Place at least one field in the setup!",
+      "alert.noqso": "Select at least one QSO!",
+      "alert.generr": "Generation error: {msg}",
+      "confirm.resetimg": "Remove the saved QSL image? You will have to load it again.",
+      "confirm.resetfields": "Remove all placed fields?",
+      "fs.size": "FONT SIZE",
+      "fs.bold": "BOLD",
+      "fs.shadow": "TEXT SHADOW",
+      "fs.align": "ALIGNMENT",
+      "fs.yes": "Yes",
+      "fs.no": "No",
+      "fs.left": "Left",
+      "fs.center": "Center",
+      "fs.right": "Right",
+      "fs.posx": "POSITION X (%)",
+      "fs.posy": "POSITION Y (%)",
+      "fields.example": "e.g."
   }
 };
-
 let lang = localStorage.getItem('qslforge_lang') || 'it';
 let TR   = Object.assign({}, I18N_BUILTIN.it, I18N_BUILTIN[lang] || {});
 
@@ -921,6 +1015,7 @@ async function loadLocale(l) {
 }
 
 const t = k => TR[k] || k;
+const tf = (k, v = {}) => t(k).replace(/\{(\w+)\}/g, (m, n) => (n in v ? v[n] : m));
 
 function applyI18n() {
   document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -982,6 +1077,7 @@ let isDark      = true;
    ============================================================ */
 async function boot() {
   await loadLocale(lang);
+  document.documentElement.lang = lang;
   loadTheme();
   populateLangSelect();
   applyI18n();
@@ -1010,7 +1106,6 @@ function toggleTheme() {
 }
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-  document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
   document.getElementById('theme-lbl').textContent  = isDark ? t('theme.day') : t('theme.night');
 }
 
@@ -1039,8 +1134,11 @@ async function switchLang(code) {
   localStorage.setItem('qslforge_lang', lang);
   await loadLocale(lang);
   applyTheme();    // re-render theme labels in new lang
+  document.documentElement.lang = lang;
   applyI18n();     // re-render all data-i18n elements
   renderFields();  // re-render field descriptions
+  if (selKey && placed[selKey]) showFSet(selKey);
+  showImgBadge();
 }
 
 /* ============================================================
@@ -1081,11 +1179,11 @@ function getGlobalDefaults() {
 function applyGlobalStyle(mode) {
   const { fontSize, color, fontFamily } = getGlobalDefaults();
   if (mode !== 'color' && (isNaN(fontSize) || fontSize < 6 || fontSize > 400)) {
-    alert('Inserisci una dimensione valida (6–400)');
+    alert(t('alert.size'));
     return;
   }
   const keys = Object.keys(placed);
-  if (!keys.length) { alert('Nessun campo posizionato!'); return; }
+  if (!keys.length) { alert(t('alert.nofields')); return; }
   keys.forEach(k => {
     if (mode === 'both' || mode === 'size')  placed[k].fontSize   = fontSize;
     if (mode === 'both' || mode === 'color') placed[k].color      = color;
@@ -1131,7 +1229,7 @@ function wireImportCfg() {
       try {
         placed = JSON.parse(ev.target.result);
         savePlaced(); renderFields(); renderOv();
-      } catch { alert('File non valido!'); }
+      } catch { alert(t('alert.badfile')); }
     };
     rd.readAsText(f);
     e.target.value = '';
@@ -1250,6 +1348,16 @@ async function loadImgFromStorage() {
   }
 }
 
+let imgBadge = null;
+function showImgBadge(name, w, h, stored) {
+  if (arguments.length) imgBadge = { name, w, h, stored };
+  if (!imgBadge) return;
+  const nm = imgBadge.name || t('img.saved_name');
+  const tag = imgBadge.stored ? ` <span style="opacity:.6;font-size:9px;">(${t('img.stored')})</span>` : '';
+  document.getElementById('img-status').innerHTML =
+    `<span class="badge badge-ok">✓ ${esc(nm)} · ${imgBadge.w}×${imgBadge.h}px${tag}</span>`;
+}
+
 function applyImgDataUrl(dataUrl, meta) {
   const img = new Image();
   img.onload = () => {
@@ -1257,10 +1365,7 @@ function applyImgDataUrl(dataUrl, meta) {
     document.getElementById('canvas-ph').classList.add('hidden');
     document.getElementById('qsl-canvas').classList.remove('hidden');
     renderCanvas();
-    const name = meta ? meta.name : 'immagine salvata';
-    const size = meta ? ` · ${img.width}×${img.height}px` : '';
-    document.getElementById('img-status').innerHTML =
-      `<span class="badge badge-ok">✓ ${esc(name)}${size} <span style="opacity:.6;font-size:9px;">(memorizzata)</span></span>`;
+    showImgBadge(meta ? meta.name : null, img.width, img.height, true);
     autoCollapseImgCard();
   };
   img.src = dataUrl;
@@ -1283,8 +1388,7 @@ function loadImg(file) {
       document.getElementById('canvas-ph').classList.add('hidden');
       document.getElementById('qsl-canvas').classList.remove('hidden');
       renderCanvas();
-      document.getElementById('img-status').innerHTML =
-        `<span class="badge badge-ok">✓ ${esc(file.name)} · ${img.width}×${img.height}px</span>`;
+      showImgBadge(file.name, img.width, img.height, false);
       // persist
       saveImgToStorage(e.target.result, { name: file.name });
       autoCollapseImgCard();
@@ -1320,7 +1424,7 @@ function renderFields() {
       <div class="fdot" style="${p?'background:var(--accent3)':''}"></div>
       <div>
         <div class="fname">${f.key}</div>
-        <div class="fdesc">${t('field.'+f.key)} · es: ${f.ex}</div>
+        <div class="fdesc">${t('field.'+f.key)} · ${t('fields.example')} ${f.ex}</div>
       </div>
       ${p?'<span style="color:var(--accent3);font-size:11px;">✓</span>':''}
     </div>`;
@@ -1328,7 +1432,7 @@ function renderFields() {
 }
 
 function addField(key) {
-  if (!qslImgEl) { alert('Carica prima l\'immagine QSL!'); return; }
+  if (!qslImgEl) { alert(t('alert.noimage')); return; }
   if (!placed[key]) {
     const gd = getGlobalDefaults();
     placed[key] = { x:50, y:50, fontSize:gd.fontSize, color:gd.color, bold:false, fontFamily:gd.fontFamily, shadow:true, align:'left' };
@@ -1430,19 +1534,19 @@ function rmField(key, e) {
 }
 
 async function resetSavedImg() {
-  if (!confirm('Rimuovere l\'immagine QSL salvata? Dovrai ricaricarla manualmente.')) return;
+  if (!confirm(t('confirm.resetimg'))) return;
   await clearSavedImg();
   qslImgSrc = null; qslImgEl = null;
   document.getElementById('canvas-ph').classList.remove('hidden');
   document.getElementById('qsl-canvas').classList.add('hidden');
-  document.getElementById('img-status').innerHTML = '';
+  document.getElementById('img-status').innerHTML = ''; imgBadge = null;
   document.getElementById('ov-layer').innerHTML = '';
   document.getElementById('canvas-info').textContent = '';
   flashSaved();
 }
 
 function clearAll() {
-  if (!confirm('Rimuovere tutti i campi posizionati?')) return;
+  if (!confirm(t('confirm.resetfields'))) return;
   placed = {}; selKey = null;
   savePlaced(); renderOv(); renderFields();
   document.getElementById('fset-card').style.display='none';
@@ -1459,10 +1563,10 @@ function showFSet(key) {
       ${key} · ${t('field.'+key)}
     </div>
     <div class="srow">
-      <div class="ig"><label>DIMENSIONE FONT</label>
+      <div class="ig"><label>${t('fs.size')}</label>
         <input type="number" value="${cfg.fontSize}" min="6" max="400" oninput="updCfg('${key}','fontSize',+this.value)">
       </div>
-      <div class="ig"><label>FONT</label>
+      <div class="ig"><label>${t('global.font')}</label>
         <select onchange="updCfg('${key}','fontFamily',this.value)">
           ${['Arial','Arial Black','Courier New','Georgia','Impact','Trebuchet MS','Verdana','Times New Roman']
             .map(f=>`<option${cfg.fontFamily===f?' selected':''}>${f}</option>`).join('')}
@@ -1470,40 +1574,40 @@ function showFSet(key) {
       </div>
     </div>
     <div class="srow">
-      <div class="ig"><label>COLORE</label>
+      <div class="ig"><label>${t('global.color')}</label>
         <div class="crow">
           <input type="color" value="${cfg.color}" oninput="updCfg('${key}','color',this.value);document.getElementById('cv-${key}').textContent=this.value">
           <span id="cv-${key}" style="font-family:'Share Tech Mono',monospace;font-size:10px;">${cfg.color}</span>
         </div>
       </div>
-      <div class="ig"><label>GRASSETTO</label>
+      <div class="ig"><label>${t('fs.bold')}</label>
         <select onchange="updCfg('${key}','bold',this.value==='true')">
-          <option value="false"${!cfg.bold?' selected':''}>No</option>
-          <option value="true"${cfg.bold?' selected':''}>Sì</option>
+          <option value="false"${!cfg.bold?' selected':''}>${t('fs.no')}</option>
+          <option value="true"${cfg.bold?' selected':''}>${t('fs.yes')}</option>
         </select>
       </div>
     </div>
     <div class="srow">
-      <div class="ig"><label>OMBRA TESTO</label>
+      <div class="ig"><label>${t('fs.shadow')}</label>
         <select onchange="updCfg('${key}','shadow',this.value==='true')">
-          <option value="true"${cfg.shadow!==false?' selected':''}>Sì</option>
-          <option value="false"${cfg.shadow===false?' selected':''}>No</option>
+          <option value="true"${cfg.shadow!==false?' selected':''}>${t('fs.yes')}</option>
+          <option value="false"${cfg.shadow===false?' selected':''}>${t('fs.no')}</option>
         </select>
       </div>
-      <div class="ig"><label>ALLINEAMENTO</label>
+      <div class="ig"><label>${t('fs.align')}</label>
         <select onchange="updCfg('${key}','align',this.value)">
-          <option value="left"${(!cfg.align||cfg.align==='left')?' selected':''}>Sinistra</option>
-          <option value="center"${cfg.align==='center'?' selected':''}>Centro</option>
-          <option value="right"${cfg.align==='right'?' selected':''}>Destra</option>
+          <option value="left"${(!cfg.align||cfg.align==='left')?' selected':''}>${t('fs.left')}</option>
+          <option value="center"${cfg.align==='center'?' selected':''}>${t('fs.center')}</option>
+          <option value="right"${cfg.align==='right'?' selected':''}>${t('fs.right')}</option>
         </select>
       </div>
     </div>
     <div class="srow">
-      <div class="ig"><label>POSIZIONE X (%)</label>
+      <div class="ig"><label>${t('fs.posx')}</label>
         <input type="number" id="px-${key}" value="${Math.round(cfg.x)}" min="0" max="100"
           oninput="updCfg('${key}','x',+this.value);renderOv()">
       </div>
-      <div class="ig"><label>POSIZIONE Y (%)</label>
+      <div class="ig"><label>${t('fs.posy')}</label>
         <input type="number" id="py-${key}" value="${Math.round(cfg.y)}" min="0" max="100"
           oninput="updCfg('${key}','y',+this.value);renderOv()">
       </div>
@@ -1607,15 +1711,28 @@ function go(n) {
   document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===n));
   document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('active',i===n));
   if (n===2) document.getElementById('gen-cnt').textContent=selQSOs.size;
+  if (n===0 && qslImgEl) renderCanvas();   // the canvas is measured only while its panel is visible
 }
+
+// Re-measure the preview and re-place the field overlays when the window changes size
+let _rzTimer;
+function onViewportChange() {
+  clearTimeout(_rzTimer);
+  _rzTimer = setTimeout(() => {
+    const con = document.getElementById('canvas-container');
+    if (qslImgEl && con && con.clientWidth > 0) renderCanvas();
+  }, 60);
+}
+window.addEventListener('resize', onViewportChange);
+window.addEventListener('orientationchange', onViewportChange);
 
 /* ============================================================
    GENERATION
    ============================================================ */
 async function genAll() {
-  if (!qslImgEl)                      { alert('Carica prima l\'immagine QSL!'); return; }
-  if (!Object.keys(placed).length)    { alert('Posiziona almeno un campo nel Setup!'); return; }
-  if (!selQSOs.size)                  { alert('Seleziona almeno un QSO!'); return; }
+  if (!qslImgEl)                      { alert(t('alert.noimage')); return; }
+  if (!Object.keys(placed).length)    { alert(t('alert.addfield')); return; }
+  if (!selQSOs.size)                  { alert(t('alert.noqso')); return; }
 
   genBlobs=[]; document.getElementById('preview-grid').innerHTML='';
   document.getElementById('prog-wrap').classList.remove('hidden');
@@ -1625,15 +1742,15 @@ async function genAll() {
   for (let i=0;i<list.length;i++) {
     let blob;
     try { blob = await renderQSL(list[i]); }
-    catch(err) { alert('Errore generazione: ' + err.message); return; }
+    catch(err) { alert(tf('alert.generr', { msg: err.message })); return; }
     genBlobs.push({blob,call:list[i].CALL||'QSO',qso:list[i]});
     appendPreview(blob,list[i]);
     document.getElementById('pfill').style.width=((i+1)/list.length*100)+'%';
-    document.getElementById('prog-lbl').textContent=`${i+1}/${list.length} QSL generate...`;
+    document.getElementById('prog-lbl').textContent=tf('gen.progress',{n:i+1,t:list.length});
     await tick();
   }
   document.getElementById('dl-btn').disabled=false;
-  document.getElementById('prog-lbl').textContent=`✓ ${list.length} QSL pronte!`;
+  document.getElementById('prog-lbl').textContent=tf('gen.done',{n:list.length});
 }
 
 function appendPreview(blob,qso) {
@@ -1643,7 +1760,7 @@ function appendPreview(blob,qso) {
   info.textContent=`${qso.CALL} · ${fmtDate(qso.QSO_DATE)} · ${qso.BAND||''} ${qso.MODE||''}`;
   const btn=document.createElement('button'); btn.className='btn btn-secondary';
   btn.style.cssText='margin-top:6px;font-size:9px;padding:5px 10px;';
-  btn.textContent='⬇ SCARICA';
+  btn.textContent=t('btn.download');
   btn.onclick=()=>dlBlob(blob,`QSL_${qso.CALL}_${qso.QSO_DATE||'nodate'}.png`);
   c.append(img,info,btn);
   document.getElementById('preview-grid').appendChild(c);
