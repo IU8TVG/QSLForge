@@ -1,10 +1,10 @@
-# QSLforge v1.1b
+# QSLforge v1.2b
 
 **Amateur Radio QSL Card Generator**  
 *by IU8TVG*
 
-> ⚠ **Beta release** — the software is provided as-is, without warranties of any kind. Use at your own risk.  
-> 🤖 Developed with the assistance of generative AI (Claude by Anthropic). Code reviewed and adapted by the author.
+> **Beta release** — the software is provided as-is, without warranties of any kind. Use at your own risk.  
+> Developed with the assistance of generative AI (Claude by Anthropic). Code reviewed and adapted by the author.
 
 A free, offline-capable tool to generate QSL cards from ADIF log files.  
 No server, no registration, no data collection — everything runs locally in your browser.
@@ -81,7 +81,7 @@ locales/
 
 QSLforge saves your QSL card image automatically using **IndexedDB**.  
 Fallback to localStorage for images under 2 MB if IndexedDB is unavailable (e.g. private/incognito mode in some browsers).  
-To remove the saved image use the **🖼 Reset immagine** button in the Configuration panel.
+To remove the saved image use the **Reset image** button in the Configuration panel.
 
 ---
 
@@ -100,6 +100,15 @@ For fully offline operation, download the fonts and embed them in the HTML file.
 ---
 
 ## Changelog
+
+### v1.2b *(2026)*
+- Fixed field positions drifting from the image when the browser window is resized
+- Whole interface is now translated (tabs, panels, help, alerts, field settings); changing language updates the entire page
+- English strings are built in, so the language switch also works when `index.html` is opened from disk
+- Welcome modal follows the selected language
+- Global font size updates as you type; invalid saved values fall back to defaults
+- Lighter visual style: no emoji, no glow effects, Orbitron only on the logo
+- Help window links to the GitHub README
 
 ### v1.1b *(2026)*
 - Fixed position and font size mismatch between preview and final render
