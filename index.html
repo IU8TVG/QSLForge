@@ -577,13 +577,13 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
     <div class="modal-body">
       <div style="text-align:center;margin-bottom:18px;">
         <div style="font-size:48px;margin-bottom:8px;">📡</div>
-        <div style="font-family:'Orbitron',sans-serif;font-size:13px;color:var(--text);" id="wlc-title">Benvenuto in QSLforge</div>
-        <div style="font-size:12px;color:var(--text-dim);margin-top:6px;" id="wlc-sub">Generatore di QSL card per radioamatori · IU8TVG</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:13px;color:var(--text);" id="wlc-title" data-i18n="welcome.title">Benvenuto in QSLforge</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-top:6px;" id="wlc-sub" data-i18n="welcome.sub">Generatore di QSL card per radioamatori · IU8TVG</div>
       </div>
 
       <div class="note" style="margin-bottom:14px;">
-        <div style="font-size:11px;font-family:'Orbitron',sans-serif;letter-spacing:1px;color:var(--accent);margin-bottom:6px;" id="wlc-disclaimer-title">⚠ DISCLAIMER</div>
-        <p style="margin:0;font-size:12px;line-height:1.7;" id="wlc-disclaimer-text">
+        <div style="font-size:11px;font-family:'Orbitron',sans-serif;letter-spacing:1px;color:var(--accent);margin-bottom:6px;" id="wlc-disclaimer-title" data-i18n="welcome.disclaimer.title">⚠ DISCLAIMER</div>
+        <p style="margin:0;font-size:12px;line-height:1.7;" id="wlc-disclaimer-text" data-i18n-html="welcome.disclaimer.text">
           Questo software è fornito <strong>così com'è</strong> (<em>as-is</em>), senza garanzie di alcun tipo,
           esplicite o implicite. L'autore non si assume responsabilità per eventuali errori,
           perdita di dati o danni derivanti dall'uso del programma.
@@ -591,8 +591,8 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
       </div>
 
       <div style="background:rgba(255,107,53,0.07);border:1px solid rgba(255,107,53,0.2);border-radius:6px;padding:10px 14px;">
-        <div style="font-size:11px;font-family:'Orbitron',sans-serif;letter-spacing:1px;color:var(--accent2);margin-bottom:6px;" id="wlc-ai-title">🤖 SVILUPPATO CON AI GENERATIVA</div>
-        <p style="margin:0;font-size:12px;line-height:1.7;color:var(--text-dim);" id="wlc-ai-text">
+        <div style="font-size:11px;font-family:'Orbitron',sans-serif;letter-spacing:1px;color:var(--accent2);margin-bottom:6px;" id="wlc-ai-title" data-i18n="welcome.ai.title">🤖 SVILUPPATO CON AI GENERATIVA</div>
+        <p style="margin:0;font-size:12px;line-height:1.7;color:var(--text-dim);" id="wlc-ai-text" data-i18n-html="welcome.ai.text">
           Questo programma è stato realizzato con il supporto di un'intelligenza artificiale generativa (<strong>Claude</strong> di Anthropic).
           Il codice è stato verificato e adattato dall'autore, ma potrebbe contenere imperfezioni.
         </p>
@@ -601,9 +601,9 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
     <div class="modal-footer" style="justify-content:flex-end;gap:10px;align-items:center;">
       <label style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text-dim);cursor:pointer;font-family:'Share Tech Mono',monospace;">
         <input type="checkbox" id="wlc-dont-show" style="accent-color:var(--accent);cursor:pointer;">
-        <span id="wlc-dont-show-lbl">Non mostrare più</span>
+        <span id="wlc-dont-show-lbl" data-i18n="welcome.dontshow">Non mostrare più</span>
       </label>
-      <button class="btn btn-primary" onclick="closeWelcome()" id="wlc-ok-btn">OK, INIZIA</button>
+      <button class="btn btn-primary" onclick="closeWelcome()" id="wlc-ok-btn" data-i18n="welcome.ok">OK, INIZIA</button>
     </div>
   </div>
 </div>
@@ -660,7 +660,7 @@ tr.sel-row td { background: rgba(128,200,255,0.07); }
             <div class="ig">
               <label data-i18n="global.size">DIMENSIONE (px)</label>
               <input type="number" id="global-fs" value="28" min="6" max="400" style="width:100%;"
-                onchange="saveGlobalDefaults()">
+                oninput="saveGlobalDefaults()">
             </div>
             <div class="ig">
               <label data-i18n="global.color">COLORE</label>
@@ -856,20 +856,66 @@ const I18N_BUILTIN = {
     "global.apply_color":     "SOLO COLORE",
     "global.apply_font":      "SOLO FONT",
     "global.font":            "FONT"
+  },
+  en: {
+      "field.CALL": "Callsign",
+      "field.QSO_DATE": "QSO Date",
+      "field.TIME_ON": "UTC Time",
+      "field.BAND": "Band",
+      "field.FREQ": "Frequency MHz",
+      "field.MODE": "Mode",
+      "field.RST_SENT": "RST Sent",
+      "field.RST_RCVD": "RST Received",
+      "field.NAME": "Operator Name",
+      "field.QTH": "QTH",
+      "field.GRIDSQUARE": "Maidenhead Locator",
+      "field.DXCC": "DXCC Entity",
+      "field.TX_PWR": "TX Power",
+      "field.COMMENT": "Comment",
+      "field.OPERATOR": "Operator",
+      "field.IOTA": "IOTA Ref.",
+      "field.CQZ": "CQ Zone",
+      "field.ITUZ": "ITU Zone",
+      "field.STATE": "State/Region",
+      "field.CNTY": "County/Province",
+      "field.CONT": "Continent",
+      "field.POTA_REF": "Parks On The Air",
+      "field.SOTA_REF": "Summits On The Air",
+      "field.WWFF_REF": "World Flora & Fauna",
+      "theme.day": "DAY",
+      "theme.night": "NIGHT",
+      "saved": "✓ SAVED",
+      "welcome.title": "Welcome to QSLforge",
+      "welcome.sub": "Amateur Radio QSL Card Generator · IU8TVG",
+      "welcome.disclaimer.title": "⚠ DISCLAIMER",
+      "welcome.disclaimer.text": "This software is provided <strong>as-is</strong>, without warranties of any kind, express or implied. The author assumes no responsibility for errors, data loss or damages arising from use of the program.",
+      "welcome.ai.title": "🤖 BUILT WITH GENERATIVE AI",
+      "welcome.ai.text": "This program was developed with the assistance of a generative AI (<strong>Claude</strong> by Anthropic). The code has been reviewed and adapted by the author, but may contain imperfections.",
+      "welcome.dontshow": "Don't show again",
+      "welcome.ok": "OK, GET STARTED",
+      "global.title": "🔤 GLOBAL TEXT STYLE",
+      "global.desc": "Apply size and/or color to all placed fields. Also used as defaults for new fields.",
+      "global.size": "SIZE (px)",
+      "global.color": "COLOR",
+      "global.apply_all": "✓ APPLY ALL",
+      "global.apply_size": "SIZE ONLY",
+      "global.apply_color": "COLOR ONLY",
+      "global.apply_font": "FONT ONLY",
+      "global.font": "FONT"
   }
 };
 
 let lang = localStorage.getItem('qslforge_lang') || 'it';
-let TR   = I18N_BUILTIN[lang] || I18N_BUILTIN['it'];
+let TR   = Object.assign({}, I18N_BUILTIN.it, I18N_BUILTIN[lang] || {});
 
 async function loadLocale(l) {
   try {
     const r = await fetch(`./locales/${l}.json`);
     if (!r.ok) throw 0;
-    TR = await r.json();
+    TR = Object.assign({}, I18N_BUILTIN.it, await r.json());
     console.log('[i18n] loaded', l);
   } catch {
-    TR = I18N_BUILTIN[l] || I18N_BUILTIN['it'];
+    TR = Object.assign({}, I18N_BUILTIN.it, I18N_BUILTIN[l] || {});
     console.log('[i18n] built-in', l);
   }
 }
@@ -881,6 +927,11 @@ function applyI18n() {
     const key = el.getAttribute('data-i18n');
     const val = t(key);
     if (val !== key) el.textContent = val;
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-i18n-html');
+    const val = t(key);
+    if (val !== key) el.innerHTML = val;
   });
 }
 
@@ -1009,10 +1060,8 @@ function loadGlobalDefaults() {
     const raw = localStorage.getItem(LS_GLOBAL);
     if (!raw) return;
     const d = JSON.parse(raw);
-    if (d.fontSize) {
-      document.getElementById('global-fs').value = d.fontSize;
-    }
-    if (d.color) {
+    document.getElementById('global-fs').value = (d.fontSize >= 6 && d.fontSize <= 400) ? d.fontSize : 28;
+    if (/^#[0-9a-f]{6}$/i.test(d.color || '')) {
       document.getElementById('global-color').value = d.color;
       document.getElementById('global-color-val').textContent = d.color;
     }
@@ -1058,6 +1107,11 @@ function savePlaced() {
 }
 function loadPlaced() {
   try { const r = localStorage.getItem(LS); if (r) placed = JSON.parse(r); } catch {}
+  Object.values(placed).forEach(c => {
+    if (!(c.fontSize >= 6)) c.fontSize = 28;
+    if (!c.color)           c.color = '#ffffff';
+    if (!c.fontFamily)      c.fontFamily = 'Arial';
+  });
 }
 function flashSaved() {
   const el = document.getElementById('save-ind');
